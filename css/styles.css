@@ -46,6 +46,8 @@ body {
   gap: 1rem;
   padding: 1rem;
   flex: 1;
+  max-width: 1500px;
+  margin-inline: auto;
 }
 
 .control-panel {
@@ -185,7 +187,6 @@ select {
   display: flex;
   flex-direction: column;
   flex: 1;
-  max-height: 320px;
 }
 
 .canvas-header {
@@ -205,6 +206,7 @@ canvas {
   height: 100%;
   flex: 1;
   display: block;
+  max-height: 60vh;
 }
 
 .error-text {
@@ -213,7 +215,7 @@ canvas {
   margin-top: 0.5rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 800px) {
   .workspace {
     grid-template-columns: 1fr;
   }
