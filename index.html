@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bode Plot Visualizer &amp; Asymptotic Analyzer</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Bode Plot Visualizer</h1>
+      <p class="subtitle">Exact &amp; Asymptotic Frequency Response Analyzer</p>
+    </div>
+    <div class="presets">
+      <label for="preset-select">Presets:</label>
+      <select id="preset-select">
+        <option value="custom">Custom Transfer Function</option>
+        <option value="lead-lag">Lead-Lag Compensator</option>
+        <option value="second-order">Underdamped 2nd-Order Low-Pass</option>
+        <option value="type1">Type-1 System with Integrator</option>
+        <option value="non-min-phase">Non-Minimum Phase (RHP Zero)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Control Panel -->
+    <aside class="control-panel">
+      <section class="card">
+        <h2>Transfer Function $H(s) = \frac{N(s)}{D(s)}$</h2>
+        <div class="input-group">
+          <label for="num-input">Numerator $N(s)$ (descending powers)</label>
+          <input type="text" id="num-input" value="10, 100" placeholder="e.g., 10, 100" />
+        </div>
+        <div class="input-group">
+          <label for="den-input">Denominator $D(s)$ (descending powers)</label>
+          <input type="text" id="den-input" value="1, 101, 100" placeholder="e.g., 1, 101, 100" />
+        </div>
+        <button id="plot-btn" class="primary-btn">Update Bode Plot</button>
+        <p id="error-msg" class="error-text" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2>Frequency Range &amp; Overlays</h2>
+        <div class="row-2">
+          <div class="input-group">
+            <label for="w-min">$\omega_{\min}$ (rad/s)</label>
+            <input type="number" id="w-min" value="0.01" step="any" />
+          </div>
+          <div class="input-group">
+            <label for="w-max">$\omega_{\max}$ (rad/s)</label>
+            <input type="number" id="w-max" value="1000" step="any" />
+          </div>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="toggle-exact" checked /> Exact Curve</label>
+          <label><input type="checkbox" id="toggle-asymp" checked /> Asymptotic Approximation</label>
+          <label><input type="checkbox" id="toggle-breaks" checked /> Break-Point Labels</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>System Breakdown</h2>
+        <div id="tf-display" class="math-box"></div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="metric-label">Bode Gain ($K_B$)</span>
+            <span id="metric-kb" class="metric-value">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Gain Margin</span>
+            <span id="metric-gm" class="metric-value">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Phase Margin</span>
+            <span id="metric-pm" class="metric-value">—</span>
+          </div>
+        </div>
+        <h3>Break Points ($\omega_b$)</h3>
+        <ul id="breakpoint-list" class="bp-list"></ul>
+      </section>
+    </aside>
+
+    <!-- Right Plot Area -->
+    <section class="plot-area">
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <span>Magnitude $|H(j\omega)|_{\text{dB}}$</span>
+          <span id="cursor-mag" class="readout">Hover plot to inspect</span>
+        </div>
+        <canvas id="mag-canvas"></canvas>
+      </div>
+
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <span>Phase $\angle H(j\omega)$ (deg)</span>
+          <span id="cursor-phase" class="readout"></span>
+        </div>
+        <canvas id="phase-canvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+  MathJax = {
+    tex: {
+      inlineMath: {'[+]':[['$','$']]},
+      displayMath: [['\\[', '\\]']]
+    }
+  };
+  </script>
+</body>
+</html>
